@@ -7,8 +7,27 @@ const securityHeaders = [
     value: "camera=(), microphone=(), geolocation=()",
   },
   { key: "X-DNS-Prefetch-Control", value: "on" },
-  { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
+  {
+    key: "Strict-Transport-Security",
+    value: "max-age=63072000; includeSubDomains; preload",
+  },
 ]
+
+// Private deployments are not indexed unless explicitly opted in at build time.
+const indexingAllowed = process.env.NEXT_PUBLIC_ALLOW_INDEXING === "true"
+const robotsHeaders = indexingAllowed
+  ? [{ source: "/api/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }]
+  : [
+      {
+        source: "/(.*)",
+        headers: [
+          {
+            key: "X-Robots-Tag",
+            value: "noindex, nofollow, noarchive",
+          },
+        ],
+      },
+    ]
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -27,7 +46,10 @@ const nextConfig = {
     isrFlushToDisk: false,
   },
   async headers() {
-    return [{ source: "/(.*)", headers: securityHeaders }]
+    return [
+      { source: "/(.*)", headers: securityHeaders },
+      ...robotsHeaders,
+    ]
   },
 }
 

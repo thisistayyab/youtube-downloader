@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/thisistayyab/youtube-downloader/security/advisories/new
+    about: Report security issues privately. Do not open a public issue.
+  - name: Setup and troubleshooting
+    url: https://github.com/thisistayyab/youtube-downloader#troubleshooting
+    about: Check common fixes for yt-dlp, ffmpeg, cookies, and Render before opening an issue.

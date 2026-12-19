@@ -1,6 +1,8 @@
 import fs from "node:fs"
 import { NextResponse } from "next/server"
 
+import { verifyRequestAuth } from "@/lib/auth"
+
 import {
   ensureDownloadRoot,
   getCookiesPath,
@@ -10,13 +12,19 @@ import {
 export const runtime = "nodejs"
 export const dynamic = "force-dynamic"
 
-function isAuthorized(requestSecret?: string): boolean {
+/** Admin secret, or the app lock, must authorize cookie changes. */
+function isAuthorized(request: Request, requestSecret?: string): boolean {
   const configured = process.env.ADMIN_SECRET?.trim()
-  if (!configured) return true // No password configured: open for quick personal setups
-  return requestSecret?.trim() === configured
+  if (configured && requestSecret?.trim() === configured) return true
+  if (!verifyRequestAuth(request)) return false
+  return !configured
 }
 
-export function GET() {
+export function GET(request: Request) {
+  if (!verifyRequestAuth(request)) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
+  }
+
   const runtimePath = getRuntimeCookiesPath()
   const activePath = getCookiesPath()
   const requiresSecret = !!process.env.ADMIN_SECRET?.trim()
@@ -64,7 +72,7 @@ export async function POST(request: Request) {
       cookiesContent?: string
     }
 
-    if (!isAuthorized(body.secret)) {
+    if (!isAuthorized(request, body.secret)) {
       return NextResponse.json(
         { error: "Invalid admin password" },
         { status: 401 }
@@ -115,7 +123,7 @@ export async function DELETE(request: Request) {
       secret?: string
     }
 
-    if (!isAuthorized(body.secret)) {
+    if (!isAuthorized(request, body.secret)) {
       return NextResponse.json(
         { error: "Invalid admin password" },
         { status: 401 }

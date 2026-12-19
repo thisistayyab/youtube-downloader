@@ -286,7 +286,7 @@ components/ui/              shadcn/ui primitives
 lib/                        yt-dlp runner, job store, capabilities, auth, rate limiting, SEO
 public/                     Social preview image and app icons
 scripts/setup-binaries.mjs  yt-dlp/ffmpeg provisioning
-.github/                    CI workflow, issue templates, PR template, Dependabot, repo SEO sheet
+.github/                    CI workflow, issue templates, PR template, repo SEO sheet
 render.yaml                 Render Blueprint
 ```
 

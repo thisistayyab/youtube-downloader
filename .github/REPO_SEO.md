@@ -112,7 +112,6 @@ Community files are already included:
 - Issue forms in `.github/ISSUE_TEMPLATE/`
 - Pull request template in `.github/pull_request_template.md`
 - CI workflow in `.github/workflows/ci.yml`
-- Dependabot config in `.github/dependabot.yml`
 
 ---
 
